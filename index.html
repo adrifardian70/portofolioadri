@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Diri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #111827;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav h2 {
+            font-size: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #dbeafe, #f8fafc);
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .profile {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* DATA DIRI */
+        section {
+            padding: 70px 8%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            color: #666;
+        }
+
+        .data-diri {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .data-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-item strong {
+            width: 180px;
+        }
+
+        /* TUGAS */
+        .tugas-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .tugas-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .tugas-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .tugas-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #ddd;
+        }
+
+        .tugas-content {
+            padding: 25px;
+        }
+
+        .tugas-content h3 {
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .tugas-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #111827;
+            color: white;
+        }
+
+        .contact .title p {
+            color: #ccc;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: #1f2937;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: scale(1.03);
+            background: #374151;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .contact-card a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            background: #0b1120;
+            color: #aaa;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .tugas-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .data-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .data-item strong {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <h2>My Portfolio</h2>
+
+        <div>
+            <a href="#home">Home</a>
+            <a href="#data">Data Diri</a>
+            <a href="#tugas">Tugas</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <!-- Ganti foto.jpg dengan foto kamu -->
+            <a href="https://ibb.co.com/6RzmC158"><img src="https://i.ibb.co.com/6RzmC158/fotoadri.webp" alt="fotoadri" border="4"></a>
+
+            <h1>Halo, Saya Adri</h1>
+
+            <p>
+                Selamat datang di website pribadi saya.
+                Website ini berisi informasi tentang data diri,
+                tugas pamflet, artikel, serta kontak media sosial saya yang dapat kalian kunjungi
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DATA DIRI -->
+    <section id="data">
+
+        <div class="title">
+            <h2>Data Diri</h2>
+            <p>Informasi singkat tentang saya</p>
+        </div>
+
+        <div class="data-diri">
+
+            <div class="data-item">
+                <strong>Nama</strong>
+                <span>Adri fardian N.R</span>
+            </div>
+
+            <div class="data-item">
+                <strong>Tempat, Tanggal Lahir</strong>
+                <span>Nganjuk, 05 Oktober 2009</span>
+            </div>
+
+            <div class="data-item">
+                <strong>Jenis Kelamin</strong>
+                <span>Laki-laki</span>
+            </div>
+
+            <div class="data-item">
+                <strong>Sekolah</strong>
+                <span>SMA Negeri 1 Nganjuk</span>
+            </div>
+
+            <div class="data-item">
+                <strong>Kelas</strong>
+                <span>XI-7</span>
+            </div>
+
+            <div class="data-item">
+                <strong>Hobi</strong>
+                <span>Desain, Editing, dan Olahraga</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TUGAS -->
+    <section id="tugas">
+
+        <div class="title">
+            <h2>Tugas & Karya</h2>
+            <p>Beberapa tugas yang telah saya kerjakan</p>
+        </div>
+
+        <div class="tugas-container">
+
+            <!-- PAMFLET -->
+            <div class="tugas-card">
+
+                <!-- Ganti pamflet.jpg dengan gambar tugas kamu -->
+                
+
+                <div class="tugas-content">
+
+                    <h3>🎨 Tugas Pamflet</h3>
+
+                    <p>
+                        Kumpulan tugas pamflet yang saya buat
+                        menggunakan aplikasi desain digital yaitu canva
+                    </p>
+
+                    <a 
+                        href="https://drive.google.com/file/d/1vPEOjc_JhlRjaf7iVxD5iPiM6WeDomGS/view?usp=drivesdk"
+                        class="btn"
+                        target="_blank">
+                           Lihat Pamflet </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ARTIKEL -->
+            <div class="tugas-card">
+
+                <!-- Ganti artikel.jpg dengan gambar tugas kamu -->
+                
+
+                <div class="tugas-content">
+
+                    <h3>📷 Tugas Aftermovie</h3>
+
+                    <p>
+                        Kumpulan klip video yang saya ambil pada momen pawai budaya karnaval
+                        sebagai bagian dari tugas dan kegiatan sekolah.
+                    </p>
+
+                    <a href="https://drive.google.com/drive/folders/1J84a8J3oYtKz3ybr3-7Fg87M-3ur4rha"
+                       class="btn"
+                       target="_blank">
+                         Lihat Video
+                    </a>
+                    </>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+        <div class="title">
+            <h2>Contacts</h2>
+            <p>Temukan saya melalui media sosial berikut</p>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-card">
+                <h3>📷 Instagram</h3>
+                <a href="https://instagram.com/adr.frdn">
+                    @adr.frdn
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <h3>🎵 TikTok</h3>
+                <a href="https://tiktok.com/@adfdnn">
+                    @adfdnn
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <h3>📧 Email</h3>
+                <a href="mailto:adrifardian70@gmail.com">
+                    adrifardian70@gmail.com
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <h3>🌐 Sosial Media</h3>
+                <a href="#">
+                    -
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Adri!! | My Personal Website
+    </footer>
+
+</body>
+</html>
